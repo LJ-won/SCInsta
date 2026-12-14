@@ -126,6 +126,7 @@ jobs:
               run: |
                 cd main/packages
                 mv "$(ls -t | head -n1)" "SCInsta_sideloaded_v${SCINSTA_VERSION}.ipa"
+                zip -d "SCInsta_sideloaded_v${SCINSTA_VERSION}.ipa" "Payload/*.app/Extensions/*" "Payload/*.app/PlugIns/*" "Payload/*.app/Watch/*" || true
 
             - name: Pass package name to upload action
               id: package_name
